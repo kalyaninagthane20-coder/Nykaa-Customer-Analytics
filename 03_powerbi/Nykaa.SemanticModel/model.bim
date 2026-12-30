@@ -1,0 +1,192 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "tables": [
+      {
+        "name": "Retail",
+        "columns": [
+          {
+            "name": "Invoice",
+            "dataType": "int64",
+            "sourceColumn": "Invoice",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StockCode",
+            "dataType": "int64",
+            "sourceColumn": "StockCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "InvoiceDate",
+            "dataType": "dateTime",
+            "sourceColumn": "InvoiceDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Price",
+            "dataType": "int64",
+            "sourceColumn": "Price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Revenue",
+            "dataType": "int64",
+            "sourceColumn": "Revenue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Frequency",
+            "dataType": "int64",
+            "sourceColumn": "Frequency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Monetary",
+            "dataType": "int64",
+            "sourceColumn": "Monetary",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Recency",
+            "dataType": "int64",
+            "sourceColumn": "Recency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "R",
+            "dataType": "int64",
+            "sourceColumn": "R",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "F",
+            "dataType": "int64",
+            "sourceColumn": "F",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M",
+            "dataType": "int64",
+            "sourceColumn": "M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Churned",
+            "dataType": "int64",
+            "sourceColumn": "Churned",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Retail",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Nykaa\\data\\Retail.csv\"),[Delimiter=\",\",Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source),",
+                "    Typed = Table.TransformColumnTypes(Headers,{{\"Invoice\",Int64.Type},{\"StockCode\",Int64.Type},{\"Description\",type text},{\"Quantity\",Int64.Type},{\"InvoiceDate\",type date},{\"Price\",Int64.Type},{\"CustomerID\",Int64.Type},{\"State\",type text},{\"Revenue\",Int64.Type},{\"Frequency\",Int64.Type},{\"Monetary\",Int64.Type},{\"Recency\",Int64.Type},{\"R\",Int64.Type},{\"F\",Int64.Type},{\"M\",Int64.Type},{\"Segment\",type text},{\"Churned\",Int64.Type},{\"Month\",type text},{\"Quarter\",type text},{\"Year\",Int64.Type}},\"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Customers",
+            "expression": "DISTINCTCOUNT(Retail[CustomerID])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Sales INR",
+            "expression": "SUM(Retail[Revenue])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Mean spend",
+            "expression": "DIVIDE([Sales INR],[Customers])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Inactive %",
+            "expression": "DIVIDE(COALESCE(CALCULATE([Customers], KEEPFILTERS(Retail[Churned]=1)),0),[Customers])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Mean R",
+            "expression": "AVERAGEX(VALUES(Retail[CustomerID]),CALCULATE(MAX(Retail[R])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Mean F",
+            "expression": "AVERAGEX(VALUES(Retail[CustomerID]),CALCULATE(MAX(Retail[F])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Mean M",
+            "expression": "AVERAGEX(VALUES(Retail[CustomerID]),CALCULATE(MAX(Retail[M])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Month end inactive %",
+            "expression": "VAR Cutoff = EOMONTH(MAX(Retail[InvoiceDate]),0)\nVAR Buyers = CALCULATETABLE(SUMMARIZE(Retail,Retail[CustomerID],\"LastBuy\",MAX(Retail[InvoiceDate])),REMOVEFILTERS(Retail[Year],Retail[Month],Retail[Quarter]),Retail[InvoiceDate]<=Cutoff)\nRETURN DIVIDE(COALESCE(COUNTROWS(FILTER(Buyers,DATEDIFF([LastBuy],Cutoff,DAY)>=90)),0),COUNTROWS(Buyers))",
+            "formatString": "0.00%"
+          }
+        ]
+      }
+    ],
+    "defaultPowerBIDataSourceVersion": "powerBI_V3"
+  }
+}

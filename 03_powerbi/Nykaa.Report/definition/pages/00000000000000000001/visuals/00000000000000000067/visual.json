@@ -1,0 +1,145 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "00000000000000000067",
+  "position": {
+    "x": 80,
+    "y": 140,
+    "width": 1150,
+    "height": 540,
+    "z": 3,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Beauty in numbers",
+                    "textStyle": {
+                      "fontSize": "44pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Customer value and retention    /    India    /    2024\u201325",
+                    "textStyle": {
+                      "fontSize": "22pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "R    Recency     Days since the latest purchase",
+                    "textStyle": {
+                      "fontSize": "19pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "F    Frequency     Distinct invoices",
+                    "textStyle": {
+                      "fontSize": "19pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "M    Monetary     Total purchase value in INR",
+                    "textStyle": {
+                      "fontSize": "19pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Inactive    No purchase for at least 90 days",
+                    "textStyle": {
+                      "fontSize": "19pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Scores range from 1 to 5. Higher is better.",
+                    "textStyle": {
+                      "fontSize": "17pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Snapshot    31 December 2025    \u2022    Fictional portfolio case study",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#AE1054",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

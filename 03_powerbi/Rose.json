@@ -1,0 +1,14 @@
+{
+  "name": "Rose",
+  "dataColors": [
+    "#D31362",
+    "#511437",
+    "#EE849E",
+    "#986298",
+    "#BA673E",
+    "#637766"
+  ],
+  "foreground": "#39132C",
+  "background": "#FFFFFF",
+  "tableAccent": "#D31362"
+}

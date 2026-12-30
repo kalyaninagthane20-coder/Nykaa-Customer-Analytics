@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "0000000000000000007a",
+  "position": {
+    "x": 430,
+    "y": 70,
+    "width": 200,
+    "height": 105,
+    "z": 22,
+    "tabOrder": 22
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Retail"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Retail.Month"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Nykaa | Customer analytics</title>
+<style>
+body{background:#fff6f8;color:#39172a;margin:4% auto;width:92%;max-width:1150px;font:15px Arial}
+header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #eacfd6;padding-bottom:18px}
+strong{font:italic bold 32px Georgia;color:#c80758}button,select{cursor:pointer;border:1px solid #ebced8;padding:11px 15px;background:white;border-radius:30px;color:inherit}button:hover,.on{background:#ae074c;color:white}
+h1{font:normal clamp(32px,4vw,55px) Georgia;margin:30px 0 12px}p{line-height:1.6;color:#765969}
+article{background:white;border:1px solid #f0dce3;border-radius:17px;padding:22px;margin-top:15px;flex:1;overflow:auto}
+b{display:block;font-size:25px;margin-top:9px}i{display:block;height:12px;background:#df216b;border-radius:5px}aside{display:grid;grid-template-columns:125px 1fr 110px;align-items:center;gap:9px;margin:15px 0}aside span{text-align:right}table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #f3e3e9}td:first-child,th:first-child{text-align:left}
+.hero{background:radial-gradient(circle at 90% 45%,#ffbad4 0%,#e95490 19%,transparent 19.2%),linear-gradient(120deg,#400e2c,#ab0955);padding:6%;color:white;margin-top:30px;border-radius:22px}.hero p{color:#ffe3ef;max-width:60%}
+</style>
+<header><strong>NYKAA</strong><nav id="tabs"></nav></header>
+<main></main><p>Independent portfolio study • Simulated purchases in India • January 2024 – December 2025</p>
+<script>
+const c=CUSTOMERS,a=SALES,h=HISTORY,main=document.querySelector('main'),fmt=n=>Math.round(n).toLocaleString('en-IN'),pct=n=>(n*100).toFixed(2)+'%',unique=x=>[...new Set(x)].sort(),sum=x=>x.reduce((s,v)=>s+v,0)
+let page=0,filters={},money=true
+function show(p){
+page=p
+tabs.innerHTML=['Home','Business overview','RFM analysis'].map((t,i)=>'<button class="'+(i==p?'on':'')+'" onclick="show('+i+')">'+t+'</button>').join('')
+if(!p){main.innerHTML='<div class="hero">INDIA &nbsp; / &nbsp; CUSTOMER RETENTION<h1>Beauty in numbers</h1><p>Who comes back, who spends the most and which customers have gone quiet?</p><button onclick="show(1)">Explore purchases →</button></div><section>'+['Recency|Days since last purchase','Frequency|Number of distinct orders','Monetary|Total spend in rupees','Inactive|90+ days without a purchase'].map(t=>'<article>'+t.split('|').join('<p>')+'</p></article>').join('')+'</section>';return}
+let rows=a.filter(([id,m])=>Object.entries(filters).every(([k,v])=>!v||v==({Year:m.slice(0,4),Quarter:'Q'+Math.ceil(+m.slice(5)/3),Month:m.slice(5),Status:c[id].Churned?'Inactive':'Active'}[k]??c[id][k])))
+let totals={}
+for(let [id,m,v] of rows)totals[id]=(totals[id]||0)+v
+let ids=Object.keys(totals),sales=sum(Object.values(totals)),n=ids.length
+let groups=Object.entries(Object.groupBy(ids,id=>c[id].Segment)).map(([s,g])=>[s,g.length,sum(g.map(id=>totals[id])),...['R','F','M','Churned'].map(k=>sum(g.map(id=>c[id][k]))/g.length)]).sort((x,y)=>y[2]-x[2])
+main.innerHTML='<h1>'+(p==1?'Business overview':'Customer segments')+'</h1><p>Period sales and distinct buyers • Scores and status fixed at 31 December 2025</p><nav>'+Object.entries({Year:[2024,2025],Quarter:['Q1','Q2','Q3','Q4'],Month:h.slice(0,12).map(x=>x[0].slice(5)),State:unique(Object.values(c).map(x=>x.State)),Segment:unique(Object.values(c).map(x=>x.Segment)),Status:['Active','Inactive']}).map(([k,vs])=>'<select aria-label="'+k+'" onchange="filters[this.getAttribute(\'aria-label\')]=this.value;show(page)"><option value="">'+k+'</option>'+vs.map(v=>'<option '+(filters[k]==v?'selected':'')+'>'+v+'</option>').join('')+'</select>').join('')+'<button onclick="filters={};show(page)">Reset</button></nav>'
+if(!n){main.innerHTML+='<article>No matching purchases</article>';return}
+function bars(items,format){let max=Math.max(...items.map(x=>x[1]));return items.map(([s,v])=>'<aside>'+s+'<i style="width:'+100*v/(max||1)+'%"></i><span>'+format(v)+'</span></aside>').join('')}
+if(p==1){
+let months=Object.entries(Object.groupBy(rows,x=>x[1])).sort().map(([m,l])=>[m,money?sum(l.map(x=>x[2])):new Set(l.map(x=>x[0])).size])
+main.innerHTML+='<section>'+Object.entries({Customers:fmt(n),Revenue:'₹'+fmt(sales),Inactive:pct(sum(ids.map(id=>c[id].Churned))/n),'Mean spend':'₹'+fmt(sales/n)}).map(([k,v])=>'<article>'+k+'<b>'+v+'</b></article>').join('')+'</section><article><button onclick="money=!money;show(1)">'+(money?'Revenue (₹) ⇄':'Customers ⇄')+'</button>'+bars(groups.map(g=>[g[0],g[money?2:1]]),fmt)+'</article><article>Monthly '+(money?'revenue (₹)':'buyers')+bars(months,fmt)+'</article>'
+}else main.innerHTML+='<article><table><tr><th>Segment<th>Buyers<th>Sales ₹<th>Mean ₹<th>R<th>F<th>M<th>Inactive'+groups.map(([s,n,v,r,f,m,i])=>'<tr><td>'+[s,fmt(n),fmt(v),fmt(v/n),r.toFixed(2),f.toFixed(2),m.toFixed(2),pct(i)].join('<td>')).join('')+'</table></article><article>Month-end inactivity • All customers acquired to date, independent of filters'+bars(h.map(([m,n,i])=>[m,i/n]),pct)+'</article>'
+}
+show(0)
+</script>
